@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إيكو للهندسة | ECOO Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --whatsapp: #25d366;
+            --slate-light: #f8fafc;
+        }
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--slate-light);
+            color: var(--primary);
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, #cbd5e1 1.2px, transparent 1.2px);
+            background-size: 35px 35px;
+            opacity: 0.3;
+            z-index: -2;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: white;
+            padding: 1.25rem 2.5rem;
+            border-radius: 1.25rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-whatsapp:hover { transform: scale(1.05); filter: brightness(1.1); }
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .service-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div class="grid-bg"></div>
+
+    <!-- Header -->
+    <header class="pt-16 pb-12 text-center px-4 fade-in">
+        <div class="inline-block bg-slate-900 p-6 rounded-3xl shadow-xl mb-6">
+            <svg width="60" height="60" viewBox="0 0 100 100" fill="none">
+                <path d="M50 5L90 25V75L50 95L10 75V25L50 5Z" stroke="white" stroke-width="3"/>
+                <path d="M35 35H65M35 50H60M35 65H65" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+                <path d="M35 35V65" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-slate-900 tracking-tight uppercase">ECOO <span class="text-blue-600">ENGINEERING</span></h1>
+        <p class="text-slate-400 font-bold text-xs tracking-[0.4em] mt-3 uppercase">Architecture • Site Management • GIS</p>
+    </header>
+
+    <!-- Main Navigation Hub -->
+    <main id="hub" class="max-w-6xl mx-auto px-6 pb-20 w-full fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div onclick="showPage('ind')" class="glass-card p-10 md:p-14 cursor-pointer group">
+                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h2 class="text-3xl font-black mb-4">قسم الأفراد</h2>
+                <p class="text-slate-500 mb-8 leading-relaxed">حلول سكنية متكاملة من إجازة البناء حتى تسليم المفتاح وتنظيف المنزل.</p>
+                <span class="text-blue-600 font-black flex items-center gap-3">عرض كافة الخدمات <i class="fas fa-arrow-left"></i></span>
+            </div>
+
+            <div onclick="showPage('com')" class="glass-card p-10 md:p-14 cursor-pointer bg-slate-900 !text-white border-slate-800 shadow-2xl">
+                <div class="w-16 h-16 bg-slate-800 text-blue-400 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <h2 class="text-3xl font-black mb-4">قسم الشركات</h2>
+                <p class="text-slate-400 mb-8 leading-relaxed">إدارة المكتب الفني، السلف، الذرعات، وحلول GIS للمشاريع الاستثمارية.</p>
+                <span class="text-blue-400 font-black flex items-center gap-3">حلول الأعمال <i class="fas fa-arrow-left"></i></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Individuals Detailed Section -->
+    <section id="ind" class="hidden max-w-5xl mx-auto px-6 pb-24 w-full fade-in">
+        <button onclick="showPage('hub')" class="mb-10 text-slate-400 font-bold flex items-center gap-2 hover:text-blue-600"><i class="fas fa-chevron-right"></i> القائمة الرئيسية</button>
+        <div class="bg-blue-600 p-12 rounded-[2.5rem] text-white mb-10 shadow-xl">
+            <h2 class="text-4xl font-black mb-2">خدمات الأفراد</h2>
+            <p class="text-blue-100 opacity-90 text-lg">كل ما تحتاجه لبناء أو ترميم منزلك في مكان واحد.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <!-- المرحلة 1 -->
+            <div class="glass-card p-8">
+                <span class="service-tag">مرحلة التخطيط والقانون</span>
+                <h4 class="text-xl font-black mb-3 text-slate-900">المعاملات والتصاميم</h4>
+                <ul class="text-slate-600 text-sm space-y-2">
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> إكمال كافة معاملات إجازة البناء.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تصاميم معمارية وإنشائية حديثة.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> أعمال التسقيط والمساحة الدقيقة.</li>
+                </ul>
+            </div>
+            <!-- المرحلة 2 -->
+            <div class="glass-card p-8">
+                <span class="service-tag">مرحلة التنفيذ</span>
+                <h4 class="text-xl font-black mb-3 text-slate-900">البناء والتشييد</h4>
+                <ul class="text-slate-600 text-sm space-y-2">
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تنفيذ المشاريع من الصفر.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> إشراف هندسي ميداني يومي.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تجهيز مواد إنشائية مفحوصة مختبرياً.</li>
+                </ul>
+            </div>
+            <!-- المرحلة 3 -->
+            <div class="glass-card p-8">
+                <span class="service-tag">خدمات تخصصية</span>
+                <h4 class="text-xl font-black mb-3 text-slate-900">الصيانة والفرق الفنية</h4>
+                <ul class="text-slate-600 text-sm space-y-2">
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> أعمال الترميم الشاملة.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> فرق متخصصة (كهرباء، سباكة، لحيم).</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تجهيز كوادر عمل وعمال لكافة المهام.</li>
+                </ul>
+            </div>
+            <!-- المرحلة 4 -->
+            <div class="glass-card p-8">
+                <span class="service-tag">ما بعد البناء</span>
+                <h4 class="text-xl font-black mb-3 text-slate-900">اللمسات النهائية</h4>
+                <ul class="text-slate-600 text-sm space-y-2">
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تنظيف المنازل بعد الانتهاء من البناء.</li>
+                    <li><i class="fas fa-check text-blue-500 ml-2"></i> تسليم الموقع جاهز للسكن.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="text-center bg-white p-12 rounded-[3rem] shadow-lg border border-slate-100">
+            <h3 class="text-2xl font-black mb-6">هل تود البدء بمشروعك الخاص؟</h3>
+            <a href="https://wa.me/9647728500028" target="_blank" class="btn-whatsapp">تواصل معنا على الواتساب <i class="fab fa-whatsapp text-2xl"></i></a>
+        </div>
+    </section>
+
+    <!-- Companies Detailed Section -->
+    <section id="com" class="hidden max-w-5xl mx-auto px-6 pb-24 w-full fade-in">
+        <button onclick="showPage('hub')" class="mb-10 text-slate-400 font-bold flex items-center gap-2 hover:text-blue-600"><i class="fas fa-chevron-right"></i> القائمة الرئيسية</button>
+        <div class="bg-slate-900 p-12 rounded-[2.5rem] text-white mb-10 shadow-xl">
+            <h2 class="text-4xl font-black mb-2">قسم الشركات والمنشآت</h2>
+            <p class="text-slate-400 text-lg">شريككم التقني في إدارة وتدقيق المشاريع الكبرى.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div class="glass-card p-8 border-l-4 border-blue-600">
+                <h4 class="text-xl font-black mb-4">المكتب الفني والإدارة</h4>
+                <ul class="space-y-3 text-slate-600 text-sm">
+                    <li><i class="fas fa-file-invoice text-blue-600 ml-2"></i> إعداد جداول تقدم العمل (MS Project & Excel).</li>
+                    <li><i class="fas fa-file-invoice text-blue-600 ml-2"></i> إعداد السلف والذرعات وتدقيقها.</li>
+                    <li><i class="fas fa-file-invoice text-blue-600 ml-2"></i> كتابة التقارير الشهرية والإداريات.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-8 border-l-4 border-blue-600">
+                <h4 class="text-xl font-black mb-4">الدعم الميداني والتقني</h4>
+                <ul class="space-y-3 text-slate-600 text-sm">
+                    <li><i class="fas fa-map-marked-alt text-blue-600 ml-2"></i> حلول نظم المعلومات الجغرافية (GIS).</li>
+                    <li><i class="fas fa-ruler-combined text-blue-600 ml-2"></i> أعمال المساحة والتسوية بدقة.</li>
+                    <li><i class="fas fa-truck-loading text-blue-600 ml-2"></i> تهيئة المواقع وتجهيز مواد مفحوصة مختبرياً.</li>
+                </ul>
+            </div>
+            <div class="glass-card p-8 border-l-4 border-blue-600 md:col-span-2">
+                <h4 class="text-xl font-black mb-4 text-center">الإشراف والكوادر</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <p class="p-3 bg-slate-50 rounded-xl">إشراف هندسي متخصص</p>
+                    <p class="p-3 bg-slate-50 rounded-xl">توفير كافة الكوادر الفنية</p>
+                    <p class="p-3 bg-slate-50 rounded-xl">متابعة دقيقة للأعمال الميدانية</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center bg-slate-900 p-12 rounded-[3rem] text-white shadow-2xl">
+            <h3 class="text-2xl font-black mb-6">لطلب عرض فني لمشروعكم التجاري</h3>
+            <a href="https://wa.me/9647728500028" target="_blank" class="btn-whatsapp">تواصل للأعمال والشركات <i class="fab fa-whatsapp text-2xl"></i></a>
+        </div>
+    </section>
+
+    <footer class="mt-auto py-12 text-center border-t border-slate-200">
+        <p class="text-[10px] font-black text-slate-400 tracking-[0.8em] uppercase">ECOO ENGINEERING SOLUTIONS © 2024</p>
+    </footer>
+
+    <script>
+        function showPage(id) {
+            document.getElementById('hub').classList.add('hidden');
+            document.getElementById('ind').classList.add('hidden');
+            document.getElementById('com').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
